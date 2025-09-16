@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8"> 
+    <title>Exemplo Grid</title>
+    <link rel="stylesheet" href="style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #f8f8f8;
+            color: #333;
+        }
+        h1 {
+            color: #e91e63; /* Rosa vibrante */
+            margin-bottom: 30px;
+        }
+        button {
+            background-color: #ff4081; /* Rosa mais forte */
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 1.1em;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+        button:hover {
+            background-color: #e91e63; /* Escurece no hover */
+            transform: translateY(-2px);
+        }
+        button:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        #cakeImageContainer {
+            width: 400px; /* Largura fixa para a imagem */
+            height: 300px; /* Altura fixa para a imagem */
+            border: 5px solid #ffccbc; /* Borda fofa */
+            border-radius: 10px;
+            overflow: hidden; /* Garante que a imagem não saia da borda */
+            display: flex; /* Para centralizar a imagem */
+            align-items: center;
+            justify-content: center;
+            background-color: #fff;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+        }
+        #cakeImage {
+            max-width: 100%; /* Garante que a imagem caiba no container */
+            max-height: 100%;
+            display: block; /* Remove espaço extra abaixo da imagem */
+            object-fit: cover; /* Recorta a imagem para cobrir o container */
+        }
+        .loading-text {
+            margin-top: 15px;
+            font-style: italic;
+            color: #777;
+        }
+    </style>
+</head>
+<body>
+    <h1> Meu Primeiro Grid </h1>
+    <div class="parent">
+<div class="div1"> 1 </div>
+<div class="div2"> <button id="getCakeButton">Me mostre um Bolo! ✨</button></div>
+<div class="div3"> 3 </div>
+<div class="div4"> <div id="cakeImageContainer">
+        <img id="cakeImage" src="https://source.unsplash.com/random/400x300/?cake,dessert" alt="Bolo Aleatório">
+    </div>
+    <p class="loading-text" id="loadingMessage" style="display: none;">Carregando seu bolo... um momento de doçura está a caminho!</p> </div>
+</div>
+
+<script> // Pega a referência para o botão e a imagem
+const getCakeButton = document.getElementById('getCakeButton');
+const cakeImage = document.getElementById('cakeImage');
+const loadingMessage = document.getElementById('loadingMessage');
+
+// Função para carregar um novo bolo
+function loadRandomCake() {
+    // Mostra a mensagem de carregamento
+    loadingMessage.style.display = 'block';
+    // Desabilita o botão para evitar cliques múltiplos enquanto carrega
+    getCakeButton.disabled = true;
+    getCakeButton.textContent = 'Buscando bolo...';
+
+    // Constrói a URL com um parâmetro de tempo para evitar cache
+    // source.unsplash.com/random/larguraXaltura/?palavra-chave1,palavra-chave2
+    // O &${new Date().getTime()} garante que a URL seja única a cada clique, forçando uma nova imagem.
+    const imageUrl = `https://source.unsplash.com/random/400x300/?cake,dessert&${new Date().getTime()}`;
+    
+    // Define o src da imagem. Quando a imagem carregar, o evento 'onload' será disparado.
+    cakeImage.src = imageUrl;
+}
+
+// Adiciona um "ouvinte" de evento ao botão
+getCakeButton.addEventListener('click', loadRandomCake);
+
+// Adiciona um "ouvinte" para quando a imagem terminar de carregar
+cakeImage.addEventListener('load', () => {
+    // Esconde a mensagem de carregamento
+    loadingMessage.style.display = 'none';
+    // Habilita o botão novamente
+    getCakeButton.disabled = false;
+    getCakeButton.textContent = 'Me mostre um Bolo! ✨';
+});
+
+// Adiciona um "ouvinte" para caso a imagem falhe ao carregar
+cakeImage.addEventListener('error', () => {
+    // Define uma imagem de placeholder ou uma mensagem de erro
+    cakeImage.src = 'https://via.placeholder.com/400x300?text=Erro+ao+carregar+bolo+:(+Tente+novamente!';
+    cakeImage.alt = 'Erro ao carregar imagem do bolo';
+    // Esconde a mensagem de carregamento
+    loadingMessage.style.display = 'none';
+    // Habilita o botão novamente
+    getCakeButton.disabled = false;
+    getCakeButton.textContent = 'Me mostre um Bolo! ✨';
+    alert('Ops! Não conseguimos carregar um bolo doce agora. Tente novamente!'); // Um alerta simples para o usuário
+});
+
+// Carrega um bolo inicial quando a página é carregada pela primeira vez
+document.addEventListener('DOMContentLoaded', loadRandomCake);
+</script>
+
+</body> 
+</html>
+
+
+
